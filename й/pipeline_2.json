@@ -1,8 +1,8 @@
 {
-  "pipelineId": "f2b27560-ec0b-4cde-b285-9cdd2a6ea373",
+  "pipelineId": "8a98c3b2-2796-4d74-afb7-305134d42c13",
   "name": "1",
-  "createdAt": 1796316942902,
-  "modifiedAt": 1796316942902,
+  "createdAt": 1796317013045,
+  "modifiedAt": 1796317013045,
   "isPattern": false,
   "blocks": [
     {
@@ -10,9 +10,9 @@
       "type": "MQ_INPUT",
       "title": "📥 12",
       "x": 137.33333333333343,
-      "y": 253.33333333333337,
+      "y": 252.00000000000006,
       "config": {
-        "browseMode": false,
+        "browseMode": true,
         "messageFormat": "MQSTR",
         "retryCount": 3213,
         "maxMessages": 234324,
@@ -79,7 +79,7 @@
   ],
   "connections": [
     {
-      "id": "464cffde-0c35-4403-8413-7fc9fd716cd8",
+      "id": "37f614ce-d666-46a6-8225-1aa29517afe0",
       "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
       "target": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
       "sourceTerminal": "OUT",
