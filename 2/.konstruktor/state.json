@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "openTabs": [
+    {
+      "name": "1",
+      "type": "additional",
+      "file": "pipeline_4.json"
+    },
+    {
+      "name": "12",
+      "type": "main",
+      "file": "pipeline.json"
+    },
+    {
+      "name": "12",
+      "type": "main",
+      "file": "pipeline.json"
+    },
+    {
+      "name": "12",
+      "type": "additional",
+      "file": "pipeline_inwork_2026-12-03_16-38-03.json"
+    },
+    {
+      "name": "🔀 Merge: pipeline.json",
+      "type": "main",
+      "file": "pipeline.json"
+    }
+  ],
+  "activeTabIndex": 1
+}

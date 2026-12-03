@@ -1,0 +1,57 @@
+{
+  "pipelineId": "d2bf66cd-cf44-4917-8dc7-e34b0d3dd6d1",
+  "name": "Adp.Payment.REST.out",
+  "createdAt": 1796287166108,
+  "modifiedAt": 1796287166108,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "GO_SCRIPT",
+      "title": "Mapping Canonical → Payment",
+      "x": 171.33333333333348,
+      "y": 534.6666666666666,
+      "config": {
+        "function": "Process",
+        "scriptFile": "go_script_payment_out.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "SUPER_FLOW",
+      "title": "adp.rest.out",
+      "x": 626.666666666667,
+      "y": 409.99999999999994,
+      "config": {},
+      "referenceProjectName": "Pattern",
+      "referenceFileName": "adp.rest.out.json",
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "59720837-9c40-423a-9a21-001c6b491586",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "3d857d3f-05b8-44a4-85e1-155db510c372",
+      "source": "p2",
+      "target": "p1",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

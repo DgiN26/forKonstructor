@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "openTabs": [
+    {
+      "name": "Adp.CRM.MQ.out",
+      "type": "main",
+      "file": "pipeline.json"
+    },
+    {
+      "name": "🐹 Mapping Canonical → CRM Final",
+      "type": "main",
+      "file": "pipeline.json"
+    }
+  ],
+  "activeTabIndex": 1
+}

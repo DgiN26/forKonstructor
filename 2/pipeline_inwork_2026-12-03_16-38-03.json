@@ -1,0 +1,93 @@
+{
+  "pipelineId": "d93dea70-3912-4023-b478-9004e03c3fa3",
+  "name": "12",
+  "createdAt": 1796305180556,
+  "modifiedAt": 1796305180556,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "2f1bf483-85f5-429f-8d7f-b24ea9dc3405",
+      "type": "MQ_OUTPUT",
+      "title": "📨 12",
+      "x": 880.6666666666667,
+      "y": 271.33333333333337,
+      "config": {
+        "messageFormat": "MQSTR",
+        "replyToQueueManager": "",
+        "retryCount": 3,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE",
+        "messageId": "",
+        "replyToQueue": "",
+        "queueNameField": "",
+        "priority": 4,
+        "discardOnError": false,
+        "transactionType": "local",
+        "queueManager": "QMGR1",
+        "transportType": "MQCNO_CLIENT",
+        "expiration": 0,
+        "correlationId": "",
+        "retryInterval": 10000,
+        "targetQueue": "12",
+        "connectionName": "localhost(1414)",
+        "persistent": true
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "8cdc6575-0d58-4a29-a049-2ba2f64b3928",
+      "type": "ELASTICSEARCH",
+      "title": "Elasticsearch",
+      "x": 503.3333333333335,
+      "y": 245.33333333333337,
+      "config": {
+        "includeMetadata": true,
+        "password": "",
+        "indexName": "pipeline-data",
+        "host": "http://localhost:9200",
+        "documentIdField": "",
+        "includeHeaders": true,
+        "includePayload": true,
+        "operation": "INDEX",
+        "timeout": 30000,
+        "username": ""
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "21e0eb35-df4a-43bb-82eb-d3f4a3181ddd",
+      "type": "SUPERFLOW_IN",
+      "title": "IN",
+      "x": 86.00000000000006,
+      "y": 28.333333333333343,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "f6b9b703-238f-4755-90a0-55d57355c1d3",
+      "source": "8cdc6575-0d58-4a29-a049-2ba2f64b3928",
+      "target": "2f1bf483-85f5-429f-8d7f-b24ea9dc3405",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": true,
+      "debugX": 782.5372719383624,
+      "debugY": 305.7541985497957
+    },
+    {
+      "id": "a6099cb8-01a7-4351-b852-5b1b6a238628",
+      "source": "21e0eb35-df4a-43bb-82eb-d3f4a3181ddd",
+      "target": "8cdc6575-0d58-4a29-a049-2ba2f64b3928",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": true,
+      "debugX": 378.3832286331927,
+      "debugY": 209.81165972176234
+    }
+  ],
+  "exposedConfig": {}
+}

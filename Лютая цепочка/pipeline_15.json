@@ -1,0 +1,10 @@
+{
+  "pipelineId": "3c8559da-ad5f-4d95-b420-e56af3d35a41",
+  "name": "Новый пайплайн",
+  "createdAt": 1796287166112,
+  "modifiedAt": 1796287166112,
+  "isPattern": false,
+  "blocks": [],
+  "connections": [],
+  "exposedConfig": {}
+}

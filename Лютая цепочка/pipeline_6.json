@@ -1,0 +1,66 @@
+{
+  "pipelineId": "26c758cf-68b2-417a-be35-9a9eee34d012",
+  "name": "adp.soap.out",
+  "createdAt": 1796287166105,
+  "modifiedAt": 1796287166105,
+  "isPattern": true,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "MQ_INPUT",
+      "title": "IN",
+      "x": 100.0,
+      "y": 200.0,
+      "config": {
+        "queueName": "IN.Q"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "SOAP_REQUEST",
+      "title": "OUT",
+      "x": 400.0,
+      "y": 200.0,
+      "config": {
+        "retryCount": 3,
+        "useSOAPHeaders": true,
+        "portName": "",
+        "soapAction": "",
+        "serviceName": "",
+        "encoding": "UTF-8",
+        "timeout": 30000,
+        "url": "http://target/ws",
+        "wsdlLocation": "",
+        "retryDelay": 1000,
+        "preserveNamespace": true,
+        "endpoint": "",
+        "wsPassword": "",
+        "wsTimestamp": true,
+        "wsUsername": "",
+        "wsTimestampTTL": 300,
+        "errorHandler": "THROW",
+        "authenticationType": "NONE",
+        "enableMTOM": false,
+        "operation": "send",
+        "soapVersion": "SOAP_1_1"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "c316583a-5806-4dd4-af15-4c0d5165014c",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

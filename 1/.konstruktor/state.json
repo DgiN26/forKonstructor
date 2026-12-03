@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "openTabs": [
+    {
+      "name": "Scoring — Auto Approve",
+      "type": "additional",
+      "file": "pipeline_7.json"
+    },
+    {
+      "name": "Scoring — Manual Review",
+      "type": "additional",
+      "file": "pipeline_5.json"
+    },
+    {
+      "name": "Новый пайплайн",
+      "type": "additional",
+      "file": "pipeline_6.json"
+    },
+    {
+      "name": "🔀 Merge: pipeline_4.json",
+      "type": "main",
+      "file": "pipeline.json"
+    },
+    {
+      "name": "Scoring — Auto Approve",
+      "type": "additional",
+      "file": "pipeline_4.json"
+    }
+  ],
+  "activeTabIndex": 3
+}

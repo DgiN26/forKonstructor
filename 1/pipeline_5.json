@@ -1,0 +1,703 @@
+{
+  "pipelineId": "d1702806-8143-42e0-87c5-9dd4e3af962a",
+  "name": "Scoring — Manual Review",
+  "createdAt": 1796287815710,
+  "modifiedAt": 1796287815710,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "b01",
+      "type": "MQ_INPUT",
+      "title": "Q.CRM.APPLICATION.SUBMIT",
+      "x": 147.4814814814814,
+      "y": 244.81481481481478,
+      "config": {
+        "queueName": "Q.CRM.APPLICATION.SUBMIT",
+        "queueManager": "QMGR1"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b02",
+      "type": "LOG",
+      "title": "IDS: RECEIVED",
+      "x": 145.7037037037037,
+      "y": 314.3703703703703,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b03",
+      "type": "MQ_OUTPUT",
+      "title": "Q.ESB.CRM.STATUS.ACK",
+      "x": 571.3333333333333,
+      "y": 141.33333333333331,
+      "config": {
+        "queueName": "Q.ESB.CRM.STATUS.ACK"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b04",
+      "type": "ROUTE",
+      "title": "Route: parallel",
+      "x": 484.0,
+      "y": 344.0,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b05",
+      "type": "HTTP_REQUEST",
+      "title": "KYC (REST)",
+      "x": 780.0,
+      "y": 160.0,
+      "config": {
+        "retryDelay": 1000,
+        "includeMetadata": false,
+        "method": "POST",
+        "retryCount": 3,
+        "contentType": "application/json",
+        "url": "http://localhost:8080/api",
+        "timeout": 30000
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b06",
+      "type": "SOAP_REQUEST",
+      "title": "БКИ (SOAP)",
+      "x": 1000.0,
+      "y": 768.3333333333333,
+      "config": {
+        "retryCount": 3,
+        "useSOAPHeaders": true,
+        "portName": "",
+        "soapAction": "",
+        "serviceName": "",
+        "encoding": "UTF-8",
+        "timeout": 30000,
+        "wsdlLocation": "",
+        "retryDelay": 1000,
+        "preserveNamespace": true,
+        "endpoint": "",
+        "wsPassword": "",
+        "wsTimestamp": true,
+        "wsUsername": "",
+        "wsTimestampTTL": 300,
+        "errorHandler": "THROW",
+        "authenticationType": "NONE",
+        "enableMTOM": false,
+        "operation": "",
+        "soapVersion": "SOAP_1_1"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b07",
+      "type": "MQ_OUTPUT",
+      "title": "Q.ESB.ANTIFRAUD.REQUEST",
+      "x": 750.0,
+      "y": 905.0,
+      "config": {
+        "queueName": "Q.ESB.ANTIFRAUD.REQUEST"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b08",
+      "type": "MQ_INPUT",
+      "title": "Q.ANTIFRAUD.ESB.RESPONSE",
+      "x": 1590.0,
+      "y": 955.0,
+      "config": {
+        "queueName": "Q.ANTIFRAUD.ESB.RESPONSE"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b09",
+      "type": "COLLECTOR",
+      "title": "Сбор KYC+БКИ+AF",
+      "x": 1260.0,
+      "y": 280.0,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b10",
+      "type": "HTTP_REQUEST",
+      "title": "Feature Store (REST)",
+      "x": 1500.0,
+      "y": 280.0,
+      "config": {
+        "retryDelay": 1000,
+        "includeMetadata": false,
+        "method": "POST",
+        "retryCount": 3,
+        "contentType": "application/json",
+        "url": "http://localhost:8080/api",
+        "timeout": 30000
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b11",
+      "type": "HTTP_REQUEST",
+      "title": "Rules Engine (REST)",
+      "x": 1740.0,
+      "y": 280.0,
+      "config": {
+        "retryDelay": 1000,
+        "includeMetadata": false,
+        "method": "POST",
+        "retryCount": 3,
+        "contentType": "application/json",
+        "url": "http://localhost:8080/api",
+        "timeout": 30000
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b12",
+      "type": "MQ_OUTPUT",
+      "title": "📨 ",
+      "x": 1980.0,
+      "y": 278.6666666666667,
+      "config": {
+        "messageFormat": "MQSTR",
+        "replyToQueueManager": "",
+        "retryCount": 3,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE",
+        "messageId": "",
+        "replyToQueue": "",
+        "priority": 4,
+        "discardOnError": false,
+        "transactionType": "local",
+        "queueName": "Q.ESB.SCORING.REQUEST",
+        "queueManager": "QMGR1",
+        "transportType": "MQCNO_CLIENT",
+        "expiration": 0,
+        "correlationId": "",
+        "retryInterval": 10000,
+        "targetQueue": "",
+        "connectionName": "localhost(1414)",
+        "persistent": true
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b13",
+      "type": "MQ_INPUT",
+      "title": "📥 Q.SCORING.ESB.RESPONSE",
+      "x": 2220.0,
+      "y": 280.0,
+      "config": {
+        "browseMode": false,
+        "messageFormat": "MQSTR",
+        "retryCount": 3,
+        "maxMessages": 100,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE",
+        "commitInterval": 10,
+        "encoding": "UTF-8",
+        "waitInterval": 5000,
+        "failIfQuiescing": true,
+        "ccsid": 1208,
+        "transactionType": "local",
+        "queueName": "Q.SCORING.ESB.RESPONSE",
+        "queueManager": "QMGR1",
+        "rollbackOnError": true,
+        "transportType": "MQCNO_CLIENT",
+        "retryInterval": 10000,
+        "connectionName": "localhost(1414)"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b14",
+      "type": "MQ_OUTPUT",
+      "title": "Q.ESB.DECISION.REQUEST",
+      "x": 2460.0,
+      "y": 280.0,
+      "config": {
+        "queueName": "Q.ESB.DECISION.REQUEST"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b15",
+      "type": "MQ_INPUT",
+      "title": "Q.DECISION.ESB.RESPONSE",
+      "x": 2700.0,
+      "y": 280.0,
+      "config": {
+        "queueName": "Q.DECISION.ESB.RESPONSE"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b16",
+      "type": "ROUTE",
+      "title": "Route: outcome",
+      "x": 2940.0,
+      "y": 280.0,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b17",
+      "type": "MQ_OUTPUT",
+      "title": "Q.ESB.CRM.STATUS.MANUAL",
+      "x": 3180.0,
+      "y": 120.0,
+      "config": {
+        "queueName": "Q.ESB.CRM.STATUS.MANUAL"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b18",
+      "type": "MQ_OUTPUT",
+      "title": "Q.MANUAL.REVIEW.TASK",
+      "x": 3180.0,
+      "y": 280.0,
+      "config": {
+        "queueName": "Q.MANUAL.REVIEW.TASK"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b19",
+      "type": "MQ_INPUT",
+      "title": "Q.MANUAL.REVIEW.RESULT",
+      "x": 3420.0,
+      "y": 280.0,
+      "config": {
+        "queueName": "Q.MANUAL.REVIEW.RESULT"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b20",
+      "type": "HTTP_REQUEST",
+      "title": "Pricing (REST)",
+      "x": 3660.0,
+      "y": 280.0,
+      "config": {
+        "retryDelay": 1000,
+        "includeMetadata": false,
+        "method": "POST",
+        "retryCount": 3,
+        "contentType": "application/json",
+        "url": "http://localhost:8080/api",
+        "timeout": 30000
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b21",
+      "type": "MQ_OUTPUT",
+      "title": "Q.ESB.CRM.STATUS.FINAL",
+      "x": 3900.0,
+      "y": 280.0,
+      "config": {
+        "queueName": "Q.ESB.CRM.STATUS.FINAL"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b22",
+      "type": "KAFKA_STREAMS",
+      "title": "Audit (Kafka)",
+      "x": 3900.0,
+      "y": 440.0,
+      "config": {
+        "topic": "audit.scoring"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "fd4945d7-f2e5-40e5-ae85-6c4e0dbd7231",
+      "type": "DATABASE_ROUTE",
+      "title": "Database Route",
+      "x": 213.33333333333331,
+      "y": 528.0,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "653cd75d-ecbc-4045-affe-7e1024d0301e",
+      "type": "DATABASE",
+      "title": "Database",
+      "x": 472.0,
+      "y": 478.66666666666663,
+      "config": {
+        "queryTimeout": 30000,
+        "transactionIsolation": "READ_COMMITTED",
+        "retryCount": 3,
+        "query": "",
+        "connectionPoolSize": 10,
+        "connectionPool": true,
+        "usePreparedStatement": true,
+        "retryDelay": 5000,
+        "statementTimeout": 30000,
+        "password": "",
+        "parameterizedQuery": true,
+        "autoGeneratedKeys": false,
+        "resultSetType": "FORWARD_ONLY",
+        "driver": "postgres",
+        "idleTimeout": 60000,
+        "connectionUrl": "postgres://admin:admin@localhost:5432/",
+        "errorHandler": "THROW",
+        "batchSize": 100,
+        "autoCommit": false,
+        "connectionTimeout": 30000,
+        "username": ""
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "e6bc035d-994e-44d6-91c1-2dfc7e571398",
+      "type": "METRICS",
+      "title": "Metrics",
+      "x": 441.33333333333326,
+      "y": 655.3333333333334,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "3f9c78a9-2db8-4c0f-913b-857fcc70477c",
+      "type": "METRICS",
+      "title": "Metrics",
+      "x": 352.66666666666674,
+      "y": 89.99999999999999,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b1722955-8f8e-4b2d-be94-93db3852a450",
+      "type": "DASHBOARD",
+      "title": "Dashboard",
+      "x": 847.3333333333335,
+      "y": 27.333333333333357,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "c6ded1cb-e7bc-466f-90c3-9c1066066a18",
+      "type": "METRICS",
+      "title": "Metrics",
+      "x": 1039.3333333333335,
+      "y": 385.33333333333337,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "13887937-f373-4777-a0b9-793ac042539d",
+      "type": "DASHBOARD",
+      "title": "Dashboard",
+      "x": 1139.3333333333335,
+      "y": 134.0,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b1a96c75-b140-45b3-8002-1ee363d92d48",
+      "type": "TRACE",
+      "title": "Trace",
+      "x": 150.0,
+      "y": 96.66666666666667,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "7ab9c8f0-340a-477f-a3f0-4d856493e18f",
+      "type": "SUPER_FLOW",
+      "title": "pipeline_6.json",
+      "x": 152.66666666666657,
+      "y": 22.000000000000014,
+      "config": {},
+      "referenceProjectName": "1",
+      "referenceFileName": "pipeline_6.json",
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "52eb9957-cc57-4e7b-8221-e7009244677f",
+      "type": "SUPER_FLOW",
+      "title": "pipeline_4.json",
+      "x": 144.0,
+      "y": 174.0,
+      "config": {},
+      "referenceProjectName": "1",
+      "referenceFileName": "pipeline_4.json",
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "c331bc6f-943c-4aee-883f-54a0451acb60",
+      "source": "b01",
+      "target": "b02",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "fbd4f79d-0dcd-430f-a495-411093679707",
+      "source": "b02",
+      "target": "b03",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": true,
+      "debugX": 368.44454709224783,
+      "debugY": 321.32973119979096
+    },
+    {
+      "id": "805fafe5-742c-4324-965d-feb47722c892",
+      "source": "b02",
+      "target": "b04",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "a5c655d8-91cd-4698-8ade-2ef90343b048",
+      "source": "b04",
+      "target": "b05",
+      "sourceTerminal": "MATCH",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "fe29f308-5326-482f-a6d2-c88a9b633da4",
+      "source": "b04",
+      "target": "b06",
+      "sourceTerminal": "MATCH",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "80b92c3a-87ca-4578-a71d-fa57ecf81989",
+      "source": "b04",
+      "target": "b07",
+      "sourceTerminal": "MATCH",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "124e8439-fd69-4eff-98bf-027d32ea1f3c",
+      "source": "b07",
+      "target": "b08",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "6b83ce24-29fe-4968-b978-e4ddb8c0a75a",
+      "source": "b05",
+      "target": "b09",
+      "sourceTerminal": "RESPONSE",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "f1c88b1e-19a3-444d-81cc-71d0fce8c255",
+      "source": "b06",
+      "target": "b09",
+      "sourceTerminal": "RESPONSE",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "a3b4c5ba-f244-4a75-80c8-6f7c7bf2e972",
+      "source": "b08",
+      "target": "b09",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "856324c3-af7c-4519-9b5e-f41b42bd1389",
+      "source": "b09",
+      "target": "b10",
+      "sourceTerminal": "COMPLETE",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "f86183b8-bc1d-42ad-8ab5-31ee1703ff3b",
+      "source": "b10",
+      "target": "b11",
+      "sourceTerminal": "RESPONSE",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "132a0690-31a5-4bff-9596-926960b4906c",
+      "source": "b11",
+      "target": "b12",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "c75954bf-a09d-4f76-a79e-5c7956a8624a",
+      "source": "b12",
+      "target": "b13",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "5f8e76e0-d209-41c0-84fa-35db9e2e8b72",
+      "source": "b13",
+      "target": "b14",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "32cf49a9-d0a6-4d06-a73d-7b6b01fa5aa5",
+      "source": "b14",
+      "target": "b15",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "7f410b01-0804-409c-a77a-6228b31db3a1",
+      "source": "b15",
+      "target": "b16",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "2525017f-09d3-4001-a472-f857bc1c3af1",
+      "source": "b16",
+      "target": "b17",
+      "sourceTerminal": "MATCH",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "f51ad643-b123-4f0d-aa15-e1bda2ad2b7d",
+      "source": "b16",
+      "target": "b18",
+      "sourceTerminal": "DEFAULT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "2c043557-7bb7-414c-9600-b7f1876332ed",
+      "source": "b18",
+      "target": "b19",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "a77038cb-854b-465b-8bd4-aab5fff01643",
+      "source": "b19",
+      "target": "b20",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "0b6b14e4-b90f-4e4b-b8bb-24c4d667cf31",
+      "source": "b20",
+      "target": "b21",
+      "sourceTerminal": "RESPONSE",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "8730d550-daff-40ad-954d-1fd585af0b23",
+      "source": "b21",
+      "target": "b22",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

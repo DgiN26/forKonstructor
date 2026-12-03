@@ -1,0 +1,57 @@
+{
+  "pipelineId": "a5a04e51-fd7c-4ce1-83a9-105b104b23dc",
+  "name": "Orchestrator.consumer",
+  "createdAt": 1796287166110,
+  "modifiedAt": 1796287166110,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "GO_SCRIPT",
+      "title": "Mapping Canonical → Orchestrator",
+      "x": 100.0,
+      "y": 200.0,
+      "config": {
+        "function": "Process",
+        "scriptFile": "go_script_orchestrator.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "SUPER_FLOW",
+      "title": "orchestrator",
+      "x": 400.0,
+      "y": 200.0,
+      "config": {},
+      "referenceProjectName": "Pattern",
+      "referenceFileName": "orchestrator.json",
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "d6f3621e-edeb-44c1-a9a7-c78f8f4ef41e",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "7fa36061-00a2-467c-a2ad-47634537ae7e",
+      "source": "p2",
+      "target": "p1",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

@@ -1,0 +1,10 @@
+{
+  "pipelineId": "fcc37865-56e1-4220-a495-e75b1068fa70",
+  "name": "Adp.KYC.HTTP.out",
+  "createdAt": 1795687804553,
+  "modifiedAt": 1795687804553,
+  "isPattern": false,
+  "blocks": [],
+  "connections": [],
+  "exposedConfig": {}
+}

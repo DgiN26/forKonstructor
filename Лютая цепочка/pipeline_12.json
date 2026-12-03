@@ -1,0 +1,57 @@
+{
+  "pipelineId": "7fa59c5e-241b-43c4-beb8-2df921f1ad6e",
+  "name": "Adp.Warehouse.MQ.out",
+  "createdAt": 1796287166109,
+  "modifiedAt": 1796287166109,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "GO_SCRIPT",
+      "title": "Mapping Canonical → Warehouse",
+      "x": 41.33333333333337,
+      "y": 394.66666666666663,
+      "config": {
+        "function": "Process",
+        "scriptFile": "go_script_warehouse_out.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "SUPER_FLOW",
+      "title": "adp.mq.out",
+      "x": 562.0000000000002,
+      "y": 368.0,
+      "config": {},
+      "referenceProjectName": "Pattern",
+      "referenceFileName": "adp.mq.out.json",
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "1245d9f5-2c32-40ed-9a70-fcdb8b53ea4a",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "5b70f1db-f85f-4718-a69c-b442387f20f3",
+      "source": "p2",
+      "target": "p1",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

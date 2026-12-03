@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "openTabs": [
+    {
+      "name": "🐹 Go Script",
+      "type": "main",
+      "file": "pipeline.json"
+    },
+    {
+      "name": "🐹 Go Script",
+      "type": "main",
+      "file": "pipeline.json"
+    }
+  ],
+  "activeTabIndex": 0
+}

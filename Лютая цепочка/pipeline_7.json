@@ -1,0 +1,145 @@
+{
+  "pipelineId": "373ffc0e-6dc9-4825-a142-cde4d987ad44",
+  "name": "orchestrator",
+  "createdAt": 1796287166106,
+  "modifiedAt": 1796287166106,
+  "isPattern": true,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "MQ_INPUT",
+      "title": "📥 ",
+      "x": 7.999999999999886,
+      "y": 324.00000000000006,
+      "config": {
+        "browseMode": false,
+        "messageFormat": "MQSTR",
+        "retryCount": 3,
+        "maxMessages": 100,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE",
+        "commitInterval": 10,
+        "encoding": "UTF-8",
+        "waitInterval": 5000,
+        "failIfQuiescing": true,
+        "ccsid": 1208,
+        "transactionType": "local",
+        "queueName": "",
+        "queueManager": "QMGR1",
+        "rollbackOnError": true,
+        "transportType": "MQCNO_CLIENT",
+        "retryInterval": 10000,
+        "connectionName": "localhost(1414)"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "FAN_IN",
+      "title": "FanIn",
+      "x": 223.9999999999999,
+      "y": 473.33333333333337,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p3",
+      "type": "COLLECTOR",
+      "title": "Collector",
+      "x": 365.3333333333333,
+      "y": 268.0,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p4",
+      "type": "FAN_OUT",
+      "title": "FanOut",
+      "x": 582.6666666666665,
+      "y": 195.3333333333333,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p5",
+      "type": "MQ_OUTPUT",
+      "title": "OUTBOUND.Q",
+      "x": 1044.0,
+      "y": 194.0,
+      "config": {
+        "queueName": "OUTBOUND.Q"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p6",
+      "type": "MQ_INPUT",
+      "title": "ORCHESTRATOR.RESP.Q",
+      "x": 654.6666666666665,
+      "y": 517.3333333333333,
+      "config": {
+        "queueName": "ORCHESTRATOR.RESP.Q"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "d5ef51f4-bb90-4184-8ec5-cf3d27a3fed2",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "dce019a6-44d0-41f3-9496-d215a2db5969",
+      "source": "p2",
+      "target": "p3",
+      "sourceTerminal": "COLLECTED",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "62509ec7-0392-413f-9987-48373fb7a456",
+      "source": "p3",
+      "target": "p4",
+      "sourceTerminal": "COMPLETE",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "acc5606a-69a7-40ae-bca1-cee3fff26808",
+      "source": "p4",
+      "target": "p5",
+      "sourceTerminal": "TARGET",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "130bc234-94dc-4b1c-a8b3-0ee33374ed3a",
+      "source": "p6",
+      "target": "p3",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

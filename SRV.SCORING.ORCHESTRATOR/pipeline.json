@@ -1,0 +1,103 @@
+{
+  "pipelineId": "e38d89eb-c61b-4056-ac56-920eed5ad842",
+  "name": "🐹 Go Script",
+  "createdAt": 1796288099610,
+  "modifiedAt": 1796288099610,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "e38945cc-3956-4815-b70e-7241fc184cc2",
+      "type": "SUPER_FLOW",
+      "title": "03de3c15-c5e9-4344-b332-6f5bfcd0dc34.json",
+      "x": 318.9999999999999,
+      "y": 311.33333333333314,
+      "config": {},
+      "referenceProjectName": "Просто  цепочка",
+      "referenceFileName": "03de3c15-c5e9-4344-b332-6f5bfcd0dc34.json",
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "236b7d3a-79cc-4075-a404-e14a9583d362",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 866.3333333333328,
+      "y": 154.6666666666664,
+      "config": {
+        "integrationMethods": [],
+        "scriptFile": "go_script_236b7d3a.go",
+        "script": [
+          "route to Vasiliy(aaaaaaaaaaamaaasssaasaafgaasghaasaaaaaaha)"
+        ]
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "5ebb622a-978c-4c9e-a025-d732b11383bf",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 896.6666666666669,
+      "y": 410.6666666666669,
+      "config": {
+        "integrationMethods": [
+          "Process_236b7d3a.json"
+        ],
+        "scriptFile": "go_script_5ebb622a.go",
+        "script": [
+          "package main",
+          "",
+          "import (",
+          "    \"log\"",
+          ")",
+          "",
+          "func Process_5ebb622a(msg Message, output MessageSender) Message {",
+          "    log.Printf(\"🐹 Go Script: обработка сообщения\")",
+          "    log.Printf(\"   • ID: %s\", msg.ID)",
+          "    log.Printf(\"   • AggregateName: %s\", msg.AggregateName)",
+          "    log.Printf(\"   • Body: %s\", string(msg.Body))",
+          "",
+          "    if output !\u003d nil {",
+          "        if err :\u003d output.Send(msg); err !\u003d nil {",
+          "            log.Printf(\"❌ Ошибка отправки: %v\", err)",
+          "        }",
+          "    } else {",
+          "        log.Printf(\"⚠️ output sender не установлен\")",
+          "    }",
+          "",
+          "    return msg",
+          "}// @integration: Process_236b7d3a.json",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "ee8244c9-5dc7-4aaa-ad98-cf8941d44daf",
+      "source": "e38945cc-3956-4815-b70e-7241fc184cc2",
+      "target": "5ebb622a-978c-4c9e-a025-d732b11383bf",
+      "sourceTerminal": "dc264f58-2994-4c28-899e-037331b330bb:OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "0612d892-90ed-4fef-a235-f68b5529fa75",
+      "source": "e38945cc-3956-4815-b70e-7241fc184cc2",
+      "target": "236b7d3a-79cc-4075-a404-e14a9583d362",
+      "sourceTerminal": "dc264f58-2994-4c28-899e-037331b330bb:OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

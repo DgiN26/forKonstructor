@@ -1,0 +1,52 @@
+{
+  "pipelineId": "53c1ad0f-0032-41d3-a298-c71724cc9399",
+  "name": "adp.rest.out",
+  "createdAt": 1796287166104,
+  "modifiedAt": 1796287166104,
+  "isPattern": true,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "MQ_INPUT",
+      "title": "IN",
+      "x": 100.0,
+      "y": 200.0,
+      "config": {
+        "queueName": "IN.Q"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "HTTP_REQUEST",
+      "title": "OUT",
+      "x": 400.0,
+      "y": 200.0,
+      "config": {
+        "retryDelay": 1000,
+        "includeMetadata": false,
+        "method": "POST",
+        "retryCount": 3,
+        "contentType": "application/json",
+        "url": "http://target/api",
+        "timeout": 30000
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "6a1bdc02-4638-4436-8d6f-bffd4fe5c8a4",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

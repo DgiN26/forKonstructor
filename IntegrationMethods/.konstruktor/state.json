@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "openTabs": [
+    {
+      "name": "Основной",
+      "type": "main",
+      "file": "pipeline.json"
+    },
+    {
+      "name": "integration_method_1795792549555",
+      "type": "additional",
+      "file": "integration_method_1795792549555.json"
+    },
+    {
+      "name": "integration_method_1795792834749",
+      "type": "additional",
+      "file": "integration_method_1795792834749.json"
+    },
+    {
+      "name": "integration_method_1796040589657",
+      "type": "additional",
+      "file": "integration_method_1796040589657.json"
+    },
+    {
+      "name": "Process_236b7d3a",
+      "type": "additional",
+      "file": "Process_236b7d3a.json"
+    }
+  ],
+  "activeTabIndex": 0
+}

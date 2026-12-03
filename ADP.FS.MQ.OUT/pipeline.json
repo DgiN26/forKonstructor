@@ -1,0 +1,10 @@
+{
+  "pipelineId": "e1470de3-90b5-4740-93ac-98c7a61843d5",
+  "name": "ADP.FS.MQ.OUT",
+  "createdAt": 1796272566805,
+  "modifiedAt": 1796272566805,
+  "isPattern": false,
+  "blocks": [],
+  "connections": [],
+  "exposedConfig": {}
+}

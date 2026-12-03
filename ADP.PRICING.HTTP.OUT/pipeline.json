@@ -1,0 +1,10 @@
+{
+  "pipelineId": "0265ffb1-7105-44e5-a8d4-dd7c0c3706ea",
+  "name": "Adp.Pricing.HTTP.out",
+  "createdAt": 1795687801820,
+  "modifiedAt": 1795687801820,
+  "isPattern": false,
+  "blocks": [],
+  "connections": [],
+  "exposedConfig": {}
+}

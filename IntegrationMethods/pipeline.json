@@ -1,0 +1,10 @@
+{
+  "pipelineId": "cb5c6d56-ea15-4040-8997-176a9bcc7996",
+  "name": "Основной",
+  "createdAt": 1796097503589,
+  "modifiedAt": 1796097503589,
+  "isPattern": false,
+  "blocks": [],
+  "connections": [],
+  "exposedConfig": {}
+}

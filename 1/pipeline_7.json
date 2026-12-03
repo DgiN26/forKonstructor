@@ -1,0 +1,10 @@
+{
+  "pipelineId": "fa17c376-e128-4f0a-a5e9-523532aeb9eb",
+  "name": "Scoring — Auto Approve",
+  "createdAt": 1796287815709,
+  "modifiedAt": 1796287815709,
+  "isPattern": false,
+  "blocks": [],
+  "connections": [],
+  "exposedConfig": {}
+}

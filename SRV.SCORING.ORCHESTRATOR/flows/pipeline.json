@@ -1,0 +1,76 @@
+{
+  "pipelineId": "a6cdee61-d69b-4edf-b228-1b8d933326e2",
+  "name": "Основной",
+  "createdAt": 1795597094144,
+  "modifiedAt": 1795597094144,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "e38945cc-3956-4815-b70e-7241fc184cc2",
+      "type": "SUPER_FLOW",
+      "title": "03de3c15-c5e9-4344-b332-6f5bfcd0dc34.json",
+      "x": 253.0,
+      "y": 198.0,
+      "config": {},
+      "referenceProjectName": "Просто  цепочка",
+      "referenceFileName": "03de3c15-c5e9-4344-b332-6f5bfcd0dc34.json",
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "236b7d3a-79cc-4075-a404-e14a9583d362",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 267.0,
+      "y": 36.0,
+      "config": {
+        "scriptFile": "C:\\Users\\girev\\Documents\\KonstruktorScenariev\\SRV.SCORING.ORCHESTRATOR\\scripts\\go_script_236b7d3a.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "5ebb622a-978c-4c9e-a025-d732b11383bf",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 256.0,
+      "y": 360.0,
+      "config": {
+        "scriptFile": "C:\\Users\\girev\\Documents\\KonstruktorScenariev\\SRV.SCORING.ORCHESTRATOR\\scripts\\go_script_5ebb622a.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "3f6efe40-a27d-4de5-b67a-3056ca335fc1",
+      "source": "236b7d3a-79cc-4075-a404-e14a9583d362",
+      "target": "e38945cc-3956-4815-b70e-7241fc184cc2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "d74da679-059e-47c1-93fb-67edd6d6f048:IN"
+    },
+    {
+      "id": "636ba4a7-8c37-4833-b6d6-a64fa740e59b",
+      "source": "e38945cc-3956-4815-b70e-7241fc184cc2",
+      "target": "236b7d3a-79cc-4075-a404-e14a9583d362",
+      "sourceTerminal": "dc264f58-2994-4c28-899e-037331b330bb:OUT",
+      "targetTerminal": "IN"
+    },
+    {
+      "id": "91528c8a-3a65-4252-aa85-035e0a6406ee",
+      "source": "e38945cc-3956-4815-b70e-7241fc184cc2",
+      "target": "5ebb622a-978c-4c9e-a025-d732b11383bf",
+      "sourceTerminal": "b7714784-0378-4714-a494-7bba1cd334fd:OUT",
+      "targetTerminal": "IN"
+    },
+    {
+      "id": "eee18afa-710c-4cd3-a829-8a43bf5fcb91",
+      "source": "5ebb622a-978c-4c9e-a025-d732b11383bf",
+      "target": "e38945cc-3956-4815-b70e-7241fc184cc2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "be447ea4-7c90-42a0-afc0-9870c8135da5:IN"
+    }
+  ],
+  "exposedConfig": {}
+}

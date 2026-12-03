@@ -1,0 +1,10 @@
+{
+  "pipelineId": "89003147-9058-4c22-ba53-a78dc9fe38da",
+  "name": "Adp.Scoring.MQ.out",
+  "createdAt": 1796196719031,
+  "modifiedAt": 1796196719031,
+  "isPattern": false,
+  "blocks": [],
+  "connections": [],
+  "exposedConfig": {}
+}

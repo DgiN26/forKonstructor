@@ -1,0 +1,10 @@
+{
+  "pipelineId": "84408232-876d-448f-89bc-a12dd765e5c2",
+  "name": "Adp.Rules.HTTP.out",
+  "createdAt": 1796272563327,
+  "modifiedAt": 1796272563327,
+  "isPattern": false,
+  "blocks": [],
+  "connections": [],
+  "exposedConfig": {}
+}

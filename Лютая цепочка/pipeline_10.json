@@ -1,0 +1,57 @@
+{
+  "pipelineId": "2cea1722-c39c-4cc9-9c2b-a5f671b93bf6",
+  "name": "Adp.WMS.SOAP.in",
+  "createdAt": 1796287166108,
+  "modifiedAt": 1796287166108,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "GO_SCRIPT",
+      "title": "Mapping WMS → Canonical",
+      "x": 0.0,
+      "y": 408.0000000000001,
+      "config": {
+        "function": "Process",
+        "scriptFile": "go_script_wms_in.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "SUPER_FLOW",
+      "title": "adp.soap.in",
+      "x": 628.6666666666667,
+      "y": 422.0,
+      "config": {},
+      "referenceProjectName": "Pattern",
+      "referenceFileName": "adp.soap.in.json",
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "bfcaf705-b17a-4320-b901-335c3fcbff80",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "a9fa6efd-371b-4d13-a2c9-2b7b6af439f5",
+      "source": "p2",
+      "target": "p1",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

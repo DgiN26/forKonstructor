@@ -1,0 +1,80 @@
+{
+  "pipelineId": "6204567d-7d76-457e-a681-983ad679b129",
+  "name": "Adp.AF.MQ.out",
+  "createdAt": 1795678727779,
+  "modifiedAt": 1795678727779,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "59e9691c-4ea8-4e8a-a404-db6008cc1ea6",
+      "type": "SUPER_FLOW",
+      "title": "2cd88bdf-b217-4239-a2d4-3f0c569d85bd.json",
+      "x": 514.0000000000006,
+      "y": 192.00000000000003,
+      "config": {},
+      "referenceProjectName": "Просто  цепочка",
+      "referenceFileName": "2cd88bdf-b217-4239-a2d4-3f0c569d85bd.json",
+      "exposedConfig": {
+        "018d97a7-3bf1-4ae3-8c3d-685e409d9f7f.retryCount": 3
+      },
+      "exposed": []
+    },
+    {
+      "id": "d68a2846-ed94-4083-9d10-57cf2107e1dc",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 959.3333333333335,
+      "y": 442.6666666666666,
+      "config": {
+        "scriptFile": "go_script_d68a2846.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "b63d2de8-2c85-4e9c-9d19-92a68537c522",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 159.66666666666657,
+      "y": 402.00000000000006,
+      "config": {
+        "scriptFile": "go_script_b63d2de8.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "9d85c254-4c1c-4f96-98a4-7b1ba517fe0a",
+      "source": "59e9691c-4ea8-4e8a-a404-db6008cc1ea6",
+      "target": "d68a2846-ed94-4083-9d10-57cf2107e1dc",
+      "sourceTerminal": "5d98358a-0e88-4b96-b0d4-be509a334064:OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "a6cb7063-a33e-4366-9ef4-6ec3462ac2cc",
+      "source": "d68a2846-ed94-4083-9d10-57cf2107e1dc",
+      "target": "59e9691c-4ea8-4e8a-a404-db6008cc1ea6",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "03f1b0b3-d828-4978-b691-aee14b3a423f:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "1dd1fcbd-3371-45de-bc48-91f419dc0ec2",
+      "source": "b63d2de8-2c85-4e9c-9d19-92a68537c522",
+      "target": "59e9691c-4ea8-4e8a-a404-db6008cc1ea6",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "018d97a7-3bf1-4ae3-8c3d-685e409d9f7f:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

@@ -1,0 +1,70 @@
+{
+  "pipelineId": "59e5f70b-4b9a-401f-a469-916b68d5f888",
+  "name": "Adp.Scoring.MQ.out",
+  "createdAt": 1795678727780,
+  "modifiedAt": 1795678727780,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "a1111111-1111-4111-8111-111111111111",
+      "type": "GO_SCRIPT",
+      "title": "Mapping Canonical → Scoring",
+      "x": 144.0,
+      "y": 334.0,
+      "config": {
+        "scriptFile": "go_script_scoring_in.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "a2222222-2222-4222-8222-222222222222",
+      "type": "SUPER_FLOW",
+      "title": "2cd88bdf-b217-4239-a2d4-3f0c569d85bd.json",
+      "x": 420.0,
+      "y": 220.0,
+      "config": {},
+      "referenceProjectName": "Просто  цепочка",
+      "referenceFileName": "2cd88bdf-b217-4239-a2d4-3f0c569d85bd.json",
+      "exposedConfig": {
+        "018d97a7-3bf1-4ae3-8c3d-685e409d9f7f.retryCount": 3
+      },
+      "exposed": []
+    },
+    {
+      "id": "a3333333-3333-4333-8333-333333333333",
+      "type": "GO_SCRIPT",
+      "title": "Mapping Scoring → Canonical",
+      "x": 699.3333333333333,
+      "y": 382.0,
+      "config": {
+        "scriptFile": "go_script_scoring_out.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "fb914ffe-328e-4d3f-9ae3-d447b7d54890",
+      "source": "a1111111-1111-4111-8111-111111111111",
+      "target": "a2222222-2222-4222-8222-222222222222",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "5d98358a-0e88-4b96-b0d4-be509a334064:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "2bf67847-f4b3-4831-834f-89bcfcb8acae",
+      "source": "a2222222-2222-4222-8222-222222222222",
+      "target": "a3333333-3333-4333-8333-333333333333",
+      "sourceTerminal": "018d97a7-3bf1-4ae3-8c3d-685e409d9f7f:OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

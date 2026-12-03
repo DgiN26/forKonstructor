@@ -1,0 +1,57 @@
+{
+  "pipelineId": "f6e7dc6f-3f20-48aa-9fef-8eb00a6fc4ac",
+  "name": "Adp.ERP.SOAP.out",
+  "createdAt": 1796287166110,
+  "modifiedAt": 1796287166110,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "GO_SCRIPT",
+      "title": "Mapping Canonical → ERP",
+      "x": 163.33333333333337,
+      "y": 294.00000000000006,
+      "config": {
+        "function": "Process",
+        "scriptFile": "go_script_erp_out.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "SUPER_FLOW",
+      "title": "adp.soap.out",
+      "x": 455.99999999999994,
+      "y": 158.0,
+      "config": {},
+      "referenceProjectName": "Pattern",
+      "referenceFileName": "adp.soap.out.json",
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "473e3a99-97ec-4fa6-875b-e91ae279ed85",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "64cd475b-dc19-47a6-b68f-91cc1e9b633a",
+      "source": "p2",
+      "target": "p1",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

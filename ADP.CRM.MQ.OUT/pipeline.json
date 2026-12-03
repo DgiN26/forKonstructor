@@ -1,0 +1,90 @@
+{
+  "pipelineId": "f7790c82-97d8-4dc2-beec-061f30358d3b",
+  "name": "Adp.CRM.MQ.out",
+  "createdAt": 1796040555447,
+  "modifiedAt": 1796040555447,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "e1111111-1111-4111-8111-111111111111",
+      "type": "GO_SCRIPT",
+      "title": "Mapping Canonical → CRM Final",
+      "x": 229.66666666666652,
+      "y": 354.0000000000001,
+      "config": {
+        "scriptFile": "go_script_crm_final.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "e2222222-2222-4222-8222-222222222222",
+      "type": "SUPER_FLOW",
+      "title": "2cd88bdf-b217-4239-a2d4-3f0c569d85bd.json",
+      "x": 617.3333333333336,
+      "y": 306.6666666666668,
+      "config": {
+        "01600ab9-086d-4d0b-83f6-b78f52daeac2.targetQueue": "Q.ESB.CRM.STATUS.FINAL",
+        "5d98358a-0e88-4b96-b0d4-be509a334064.queueName": "Q.ESB.CRM.STATUS.FINAL.SRC"
+      },
+      "referenceProjectName": "Просто  цепочка",
+      "referenceFileName": "2cd88bdf-b217-4239-a2d4-3f0c569d85bd.json",
+      "exposedConfig": {
+        "018d97a7-3bf1-4ae3-8c3d-685e409d9f7f.retryCount": 3
+      },
+      "exposed": []
+    },
+    {
+      "id": "083a682d-a441-43dc-aad4-9d3ee03be91b",
+      "type": "MQ_INPUT",
+      "title": "📥 1",
+      "x": 1117.6666666666667,
+      "y": 343.3333333333336,
+      "config": {
+        "browseMode": false,
+        "messageFormat": "MQSTR",
+        "retryCount": 3,
+        "maxMessages": 100,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE",
+        "commitInterval": 10,
+        "encoding": "UTF-8",
+        "waitInterval": 5000,
+        "failIfQuiescing": true,
+        "ccsid": 1208,
+        "transactionType": "local",
+        "queueName": "1",
+        "queueManager": "QMGR1",
+        "rollbackOnError": true,
+        "transportType": "MQCNO_CLIENT",
+        "retryInterval": 10000,
+        "connectionName": "localhost(1414)"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "ddb19656-1f28-474a-bc47-0538230381ad",
+      "source": "e1111111-1111-4111-8111-111111111111",
+      "target": "e2222222-2222-4222-8222-222222222222",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "5d98358a-0e88-4b96-b0d4-be509a334064:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "88aa55ae-584b-4ce0-8c1b-32ee91557994",
+      "source": "083a682d-a441-43dc-aad4-9d3ee03be91b",
+      "target": "e2222222-2222-4222-8222-222222222222",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "018d97a7-3bf1-4ae3-8c3d-685e409d9f7f:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

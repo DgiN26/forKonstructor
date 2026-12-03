@@ -1,0 +1,69 @@
+{
+  "pipelineId": "0c74f34d-182d-46af-836e-bbbf802a1093",
+  "name": "Adp.CRM.MQ.in",
+  "createdAt": 1796287166107,
+  "modifiedAt": 1796287166107,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "GO_SCRIPT",
+      "title": "Mapping CRM → Canonical",
+      "x": 100.0,
+      "y": 200.0,
+      "config": {
+        "function": "Process",
+        "scriptFile": "go_script_crm_in.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "SUPER_FLOW",
+      "title": "adp.mq.in",
+      "x": 400.0,
+      "y": 200.0,
+      "config": {},
+      "referenceProjectName": "Pattern",
+      "referenceFileName": "adp.mq.in.json",
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "7782ffac-203c-498c-95d4-ec6929bae3fa",
+      "type": "SUPER_FLOW",
+      "title": "pipeline_7.json",
+      "x": 302.00000000000006,
+      "y": 343.3333333333333,
+      "config": {},
+      "referenceProjectName": "Лютая цепочка",
+      "referenceFileName": "pipeline_7.json",
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "98b295fc-a467-430e-8325-f8192e34b4cd",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "63692ad1-acb1-4521-90dd-051768f2dd18",
+      "source": "p2",
+      "target": "p1",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

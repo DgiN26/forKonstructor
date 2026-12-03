@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "openTabs": [
+    {
+      "name": "1",
+      "type": "additional",
+      "file": "pipeline_2.json"
+    }
+  ],
+  "activeTabIndex": 0
+}

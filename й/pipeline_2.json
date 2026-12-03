@@ -1,0 +1,73 @@
+{
+  "pipelineId": "89a3875b-0e1a-4025-af90-b4697545ab70",
+  "name": "1",
+  "createdAt": 1796310609126,
+  "modifiedAt": 1796310609126,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "f34014b5-5f8a-444b-ba19-bb911caa8020",
+      "type": "MQ_INPUT",
+      "title": "📥 1",
+      "x": 133.33333333333343,
+      "y": 255.33333333333337,
+      "config": {
+        "browseMode": false,
+        "messageFormat": "MQSTR",
+        "retryCount": 3,
+        "maxMessages": 100,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE",
+        "commitInterval": 10,
+        "encoding": "UTF-8",
+        "waitInterval": 5000,
+        "failIfQuiescing": true,
+        "ccsid": 1208,
+        "transactionType": "local",
+        "queueName": "1",
+        "queueManager": "QMGR1",
+        "rollbackOnError": true,
+        "transportType": "MQCNO_CLIENT",
+        "retryInterval": 10000,
+        "connectionName": "localhost(1414)"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 424.6666666666666,
+      "y": 253.33333333333337,
+      "config": {
+        "scriptFile": "go_script_eebfe79e.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "873db516-768e-4f78-920c-782fb9c3e5d9",
+      "type": "MQ_OUTPUT",
+      "title": "MQ Output",
+      "x": 816.6666666666667,
+      "y": 275.33333333333337,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "bb81dcaf-feb3-4c6c-8d0f-46ff7098c41c",
+      "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
+      "target": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

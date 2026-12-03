@@ -1,0 +1,87 @@
+{
+  "pipelineId": "d73ff7fd-4114-4af0-8637-6216123aee5a",
+  "name": "1",
+  "createdAt": 1796305180553,
+  "modifiedAt": 1796305180553,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "11ac4cd6-9a40-4cc0-8922-95ab1cc526ff",
+      "type": "SUPER_FLOW",
+      "title": "pipeline.json",
+      "x": 419.9999999999997,
+      "y": 188.00000000000009,
+      "config": {},
+      "referenceProjectName": "2",
+      "referenceFileName": "pipeline.json",
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "3152e205-4b55-4a10-b8db-c1c401928aba",
+      "type": "GO_SCRIPT",
+      "title": "🐹 Go: main.Process",
+      "x": 151.3333333333336,
+      "y": 253.9999999999999,
+      "config": {
+        "maxScriptSize": 1048576,
+        "goVersion": "1.21",
+        "gcflags": "",
+        "useSandbox": true,
+        "scriptEncoding": "UTF-8",
+        "timeout": 5000,
+        "allowCgo": false,
+        "logLevel": "NORMAL",
+        "function": "Process",
+        "buildTags": "",
+        "raceDetection": false,
+        "ldflags": "",
+        "workDir": "/tmp",
+        "goOs": "linux",
+        "pluginMode": false,
+        "goArch": "amd64",
+        "preserveBody": false,
+        "variables": "{}",
+        "asmflags": "",
+        "imports": "[]",
+        "cacheTTL": 60000,
+        "cpuLimit": 10000,
+        "module": "main",
+        "libraries": "[]",
+        "preserveHeaders": true,
+        "exportSymbols": "[]",
+        "scriptFile": "go_script_3152e205.go",
+        "errorRoute": "",
+        "failOnError": false,
+        "script": [
+          "",
+          ""
+        ],
+        "benchmark": false,
+        "coverProfile": "",
+        "cacheEnabled": true,
+        "environment": "{}",
+        "allowUnsafe": false,
+        "maxCompileTime": 10000,
+        "memoryLimit": 100,
+        "debugMode": false,
+        "returnType": "JSON"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "739c5d32-8d28-413d-b920-91d41108eeb4",
+      "source": "3152e205-4b55-4a10-b8db-c1c401928aba",
+      "target": "11ac4cd6-9a40-4cc0-8922-95ab1cc526ff",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "8cdc6575-0d58-4a29-a049-2ba2f64b3928:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

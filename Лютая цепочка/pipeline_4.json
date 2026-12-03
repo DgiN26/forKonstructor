@@ -1,0 +1,46 @@
+{
+  "pipelineId": "3173a396-bb56-4b2b-8a0d-d34e2f7c4917",
+  "name": "adp.mq.out",
+  "createdAt": 1796287166104,
+  "modifiedAt": 1796287166104,
+  "isPattern": true,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "MQ_INPUT",
+      "title": "IN",
+      "x": 100.0,
+      "y": 200.0,
+      "config": {
+        "queueName": "IN.Q"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "MQ_OUTPUT",
+      "title": "OUT",
+      "x": 400.0,
+      "y": 200.0,
+      "config": {
+        "queueName": "OUT.Q"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "06655762-dfe6-405a-8842-a72181047700",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

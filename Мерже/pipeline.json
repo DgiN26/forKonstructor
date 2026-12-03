@@ -1,0 +1,40 @@
+{
+  "pipelineId": "3a351673-d63a-4dd4-8f18-4dd53ca4559e",
+  "name": "Основной",
+  "createdAt": 1796099152699,
+  "modifiedAt": 1796099152699,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "44a09485-8371-4c3d-bb73-e05040d06722",
+      "type": "MQ_INPUT",
+      "title": "📥 33133",
+      "x": 500.66666666666674,
+      "y": 447.9999999999998,
+      "config": {
+        "browseMode": false,
+        "messageFormat": "MQSTR",
+        "retryCount": 333,
+        "maxMessages": 1,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE123",
+        "commitInterval": 10234213,
+        "encoding": "UTF-8",
+        "waitInterval": 5000,
+        "failIfQuiescing": true,
+        "ccsid": 1208,
+        "transactionType": "local",
+        "queueName": "331",
+        "queueManager": "QMGR1",
+        "rollbackOnError": false,
+        "transportType": "MQCNO_CLIENT",
+        "retryInterval": 1000012312,
+        "connectionName": "localhost(1414)"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [],
+  "exposedConfig": {}
+}

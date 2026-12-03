@@ -1,0 +1,57 @@
+{
+  "pipelineId": "5071c809-fa2b-47ab-bd3c-1e408168de4d",
+  "name": "Adp.ERP.REST.in",
+  "createdAt": 1796287166107,
+  "modifiedAt": 1796287166107,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "GO_SCRIPT",
+      "title": "Mapping ERP → Canonical",
+      "x": 100.0,
+      "y": 200.0,
+      "config": {
+        "function": "Process",
+        "scriptFile": "go_script_erp_in.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "p2",
+      "type": "SUPER_FLOW",
+      "title": "adp.rest.in",
+      "x": 400.0,
+      "y": 200.0,
+      "config": {},
+      "referenceProjectName": "Pattern",
+      "referenceFileName": "adp.rest.in.json",
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "95429471-d8fe-49cb-ac34-a5ba8ef9af98",
+      "source": "p1",
+      "target": "p2",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "062031f5-8184-4ee8-a926-0c724c01ead9",
+      "source": "p2",
+      "target": "p1",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

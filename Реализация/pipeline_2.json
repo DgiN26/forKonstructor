@@ -1,0 +1,90 @@
+{
+  "pipelineId": "4335f456-e19f-4ca6-937e-cd750b261f8e",
+  "name": "srv.scoring.orchestrator",
+  "createdAt": 1795678727776,
+  "modifiedAt": 1795678727776,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "e068184d-b67a-426d-8a70-7debda31ad74",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 457.66666666666674,
+      "y": 120.00000000000006,
+      "config": {
+        "scriptFile": "go_script_e068184d.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "83787f97-0b2d-46cf-960a-e615ecd7ff78",
+      "type": "SUPER_FLOW",
+      "title": "03de3c15-c5e9-4344-b332-6f5bfcd0dc34.json",
+      "x": 460.66666666666663,
+      "y": 246.66666666666663,
+      "config": {
+        "d9842990-33ad-422c-9fe9-3cf5a14cad22.queueName": "srv.scoring.orchestrator.q"
+      },
+      "referenceProjectName": "Просто  цепочка",
+      "referenceFileName": "03de3c15-c5e9-4344-b332-6f5bfcd0dc34.json",
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "d9f19c10-b66a-4b7a-8460-5689ec94e7dc",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 450.3333333333335,
+      "y": 383.3333333333333,
+      "config": {
+        "scriptFile": "go_script_d9f19c10.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "4c224237-6386-48ad-974a-f9b01916a35d",
+      "source": "83787f97-0b2d-46cf-960a-e615ecd7ff78",
+      "target": "e068184d-b67a-426d-8a70-7debda31ad74",
+      "sourceTerminal": "dc264f58-2994-4c28-899e-037331b330bb:OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "95d4c0af-1e1f-460f-ac00-002b05091e43",
+      "source": "e068184d-b67a-426d-8a70-7debda31ad74",
+      "target": "83787f97-0b2d-46cf-960a-e615ecd7ff78",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "d74da679-059e-47c1-93fb-67edd6d6f048:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "351a130e-43d1-457f-8662-acb01efd1891",
+      "source": "83787f97-0b2d-46cf-960a-e615ecd7ff78",
+      "target": "d9f19c10-b66a-4b7a-8460-5689ec94e7dc",
+      "sourceTerminal": "b7714784-0378-4714-a494-7bba1cd334fd:OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "87a9297b-7354-4910-8de3-611f0d7e855b",
+      "source": "d9f19c10-b66a-4b7a-8460-5689ec94e7dc",
+      "target": "83787f97-0b2d-46cf-960a-e615ecd7ff78",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "be447ea4-7c90-42a0-afc0-9870c8135da5:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}

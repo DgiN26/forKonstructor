@@ -1,0 +1,100 @@
+{
+  "pipelineId": "3f4a4238-a388-4d90-bd13-db62c6225c6f",
+  "name": "Adp.CRM.MQ.out",
+  "createdAt": 1795678727784,
+  "modifiedAt": 1795678727784,
+  "isPattern": false,
+  "blocks": [
+    {
+      "id": "e1111111-1111-4111-8111-111111111111",
+      "type": "GO_SCRIPT",
+      "title": "Mapping Canonical → CRM Final",
+      "x": 412.66666666666663,
+      "y": 286.0000000000001,
+      "config": {
+        "scriptFile": "go_script_crm_final.go"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "e2222222-2222-4222-8222-222222222222",
+      "type": "SUPER_FLOW",
+      "title": "2cd88bdf-b217-4239-a2d4-3f0c569d85bd.json",
+      "x": 1064.0,
+      "y": 281.33333333333337,
+      "config": {
+        "01600ab9-086d-4d0b-83f6-b78f52daeac2.targetQueue": "Q.ESB.CRM.STATUS.FINAL",
+        "5d98358a-0e88-4b96-b0d4-be509a334064.queueName": "Q.ESB.CRM.STATUS.FINAL.SRC"
+      },
+      "referenceProjectName": "Просто  цепочка",
+      "referenceFileName": "2cd88bdf-b217-4239-a2d4-3f0c569d85bd.json",
+      "exposedConfig": {
+        "018d97a7-3bf1-4ae3-8c3d-685e409d9f7f.retryCount": 3
+      },
+      "exposed": []
+    },
+    {
+      "id": "083a682d-a441-43dc-aad4-9d3ee03be91b",
+      "type": "MQ_INPUT",
+      "title": "📥 1",
+      "x": 442.0,
+      "y": 463.3333333333336,
+      "config": {
+        "browseMode": false,
+        "messageFormat": "MQSTR",
+        "retryCount": 3,
+        "maxMessages": 100,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE",
+        "commitInterval": 10,
+        "encoding": "UTF-8",
+        "waitInterval": 5000,
+        "failIfQuiescing": true,
+        "ccsid": 1208,
+        "transactionType": "local",
+        "queueName": "1",
+        "queueManager": "QMGR1",
+        "rollbackOnError": true,
+        "transportType": "MQCNO_CLIENT",
+        "retryInterval": 10000,
+        "connectionName": "localhost(1414)"
+      },
+      "exposedConfig": {},
+      "exposed": []
+    },
+    {
+      "id": "9216b35d-0a03-4c90-9317-b462e7aaf6fe",
+      "type": "GO_SCRIPT",
+      "title": "Go Script",
+      "x": 235.33333333333331,
+      "y": 380.0000000000001,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "a17d3472-8a9e-4ae0-bc43-12e344eacdfb",
+      "source": "e1111111-1111-4111-8111-111111111111",
+      "target": "e2222222-2222-4222-8222-222222222222",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "5d98358a-0e88-4b96-b0d4-be509a334064:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "9bc8de74-ad9f-457f-b5f1-cd72ff6265d8",
+      "source": "083a682d-a441-43dc-aad4-9d3ee03be91b",
+      "target": "e2222222-2222-4222-8222-222222222222",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "018d97a7-3bf1-4ae3-8c3d-685e409d9f7f:IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    }
+  ],
+  "exposedConfig": {}
+}
