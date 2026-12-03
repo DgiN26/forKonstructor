@@ -1,8 +1,8 @@
 {
-  "pipelineId": "00bae1f7-f185-4e9f-ae5a-c32383a4074a",
+  "pipelineId": "f2b27560-ec0b-4cde-b285-9cdd2a6ea373",
   "name": "1",
-  "createdAt": 1796312370756,
-  "modifiedAt": 1796312370756,
+  "createdAt": 1796316942902,
+  "modifiedAt": 1796316942902,
   "isPattern": false,
   "blocks": [
     {
@@ -14,7 +14,7 @@
       "config": {
         "browseMode": false,
         "messageFormat": "MQSTR",
-        "retryCount": 3,
+        "retryCount": 3213,
         "maxMessages": 234324,
         "channel": "SYSTEM.DEF.SVRCONN",
         "errorQueue": "ERROR.QUEUE",
@@ -54,7 +54,7 @@
       "y": 275.33333333333337,
       "config": {
         "messageFormat": "MQSTR",
-        "replyToQueueManager": "",
+        "replyToQueueManager": "321312",
         "retryCount": 3,
         "channel": "SYSTEM.DEF.SVRCONN",
         "errorQueue": "ERROR.QUEUE",
@@ -79,7 +79,7 @@
   ],
   "connections": [
     {
-      "id": "2ad912ca-3ce1-4f0f-b0a5-3503716474f7",
+      "id": "464cffde-0c35-4403-8413-7fc9fd716cd8",
       "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
       "target": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
       "sourceTerminal": "OUT",
