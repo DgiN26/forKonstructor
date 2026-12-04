@@ -2,19 +2,14 @@
   "version": "1.0",
   "openTabs": [
     {
+      "name": "Новый пайплайн",
+      "type": "main",
+      "file": "pipeline.json"
+    },
+    {
       "name": "1",
       "type": "additional",
       "file": "pipeline_2.json"
-    },
-    {
-      "name": "pipeline_2_inwork_2026-12-04_06-19-16",
-      "type": "additional",
-      "file": "pipeline_2_inwork_2026-12-04_06-19-16.json"
-    },
-    {
-      "name": "pipeline_2_inwork_2026-12-04_22-32-54.json",
-      "type": "additional",
-      "file": "pipeline_2_inwork_2026-12-04_22-32-54.json"
     }
   ],
   "activeTabIndex": 0
