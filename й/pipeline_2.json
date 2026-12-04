@@ -1,8 +1,8 @@
 {
-  "pipelineId": "f2b27560-ec0b-4cde-b285-9cdd2a6ea373",
+  "pipelineId": "ba42cf04-c9aa-44d5-b8b3-464e355b0819",
   "name": "1",
-  "createdAt": 1796316942902,
-  "modifiedAt": 1796316942902,
+  "createdAt": 1796355450878,
+  "modifiedAt": 1796355450878,
   "isPattern": false,
   "blocks": [
     {
@@ -10,9 +10,9 @@
       "type": "MQ_INPUT",
       "title": "📥 12",
       "x": 137.33333333333343,
-      "y": 253.33333333333337,
+      "y": 252.00000000000006,
       "config": {
-        "browseMode": false,
+        "browseMode": true,
         "messageFormat": "MQSTR",
         "retryCount": 3213,
         "maxMessages": 234324,
@@ -26,10 +26,10 @@
         "transactionType": "local",
         "queueName": "1",
         "queueManager": "QMGR1",
-        "rollbackOnError": true,
+        "rollbackOnError": false,
         "transportType": "MQCNO_CLIENT",
         "retryInterval": 10000,
-        "connectionName": "localhost(1414)"
+        "connectionName": "localhost(1415)"
       },
       "exposedConfig": {},
       "exposed": []
@@ -41,7 +41,34 @@
       "x": 424.6666666666666,
       "y": 253.33333333333337,
       "config": {
-        "scriptFile": "go_script_eebfe79e.go"
+        "integrationMethods": [
+          "Process_236b7d3a.json"
+        ],
+        "scriptFile": "go_script_eebfe79e.go",
+        "script": [
+          "package main",
+          "",
+          "import (",
+          "    \"log\"",
+          ")",
+          "",
+          "func Process_5ebb622a(msg Message, output MessageSender) Message {",
+          "    log.Printf(\"🐹 Go Script: обработка сообщения\")",
+          "    log.Printf(\"   • ID: %s\", msg.ID)",
+          "    log.Printf(\"   • AggregateName: %s\", msg.AggregateName)",
+          "    log.Printf(\"   • Body: %s\", string(msg.Body))",
+          "",
+          "    if output !\u003d nil {",
+          "        if err :\u003d output.Send(msg); err !\u003d nil {",
+          "            log.Printf(\"❌ Ошибка отправки: %v\", err)",
+          "        }",
+          "    } else {",
+          "        log.Printf(\"⚠️ output sender не установлен\")",
+          "    }",
+          "",
+          "    return msg",
+          "}// @integration: Process_236b7d3a.json"
+        ]
       },
       "exposedConfig": {},
       "exposed": []
@@ -61,14 +88,14 @@
         "messageId": "",
         "replyToQueue": "",
         "queueNameField": "",
-        "priority": 4,
+        "priority": 50,
         "discardOnError": false,
         "transactionType": "local",
         "queueManager": "QMGR1",
         "transportType": "MQCNO_CLIENT",
         "expiration": 0,
         "correlationId": "",
-        "retryInterval": 10000,
+        "retryInterval": 100000,
         "targetQueue": "1",
         "connectionName": "localhost(1414)",
         "persistent": true
@@ -79,7 +106,7 @@
   ],
   "connections": [
     {
-      "id": "464cffde-0c35-4403-8413-7fc9fd716cd8",
+      "id": "48ee6a44-aa66-4500-beeb-07a253c985e3",
       "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
       "target": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
       "sourceTerminal": "OUT",
