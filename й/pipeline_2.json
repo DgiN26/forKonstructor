@@ -1,8 +1,8 @@
 {
-  "pipelineId": "ba42cf04-c9aa-44d5-b8b3-464e355b0819",
+  "pipelineId": "11daa1f5-9426-4f94-9d8f-d386bdfa8dfb",
   "name": "1",
-  "createdAt": 1796355450878,
-  "modifiedAt": 1796355450878,
+  "createdAt": 1796393388683,
+  "modifiedAt": 1796393388683,
   "isPattern": false,
   "blocks": [
     {
@@ -102,11 +102,21 @@
       },
       "exposedConfig": {},
       "exposed": []
+    },
+    {
+      "id": "0e903f62-f6a0-47ca-a1cb-b9b97c9e1f41",
+      "type": "MQ_OUTPUT",
+      "title": "MQ Output",
+      "x": 202.00000000000006,
+      "y": 449.99999999999994,
+      "config": {},
+      "exposedConfig": {},
+      "exposed": []
     }
   ],
   "connections": [
     {
-      "id": "48ee6a44-aa66-4500-beeb-07a253c985e3",
+      "id": "d7dfa864-3d62-4f62-891b-9c619a72b5a3",
       "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
       "target": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
       "sourceTerminal": "OUT",
