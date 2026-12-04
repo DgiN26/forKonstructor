@@ -5,12 +5,7 @@
       "name": "1",
       "type": "additional",
       "file": "pipeline_2.json"
-    },
-    {
-      "name": "1",
-      "type": "main",
-      "file": "pipeline.json"
     }
   ],
-  "activeTabIndex": 1
+  "activeTabIndex": 0
 }
