@@ -1,8 +1,8 @@
 {
-  "pipelineId": "a48ca786-8e82-4aaa-9ee5-007612e9d1bf",
+  "pipelineId": "6cbe84c4-b647-4118-95f6-190b198cef51",
   "name": "1",
-  "createdAt": 1796394878079,
-  "modifiedAt": 1796394878079,
+  "createdAt": 1796394949541,
+  "modifiedAt": 1796394949541,
   "isPattern": false,
   "blocks": [
     {
@@ -106,17 +106,37 @@
     {
       "id": "0e903f62-f6a0-47ca-a1cb-b9b97c9e1f41",
       "type": "MQ_OUTPUT",
-      "title": "MQ Output",
-      "x": 202.00000000000006,
-      "y": 449.99999999999994,
-      "config": {},
+      "title": "📨 1",
+      "x": 366.6666666666667,
+      "y": 529.3333333333333,
+      "config": {
+        "messageFormat": "MQSTR",
+        "replyToQueueManager": "",
+        "retryCount": 3,
+        "channel": "SYSTEM.DEF.SVRCONN",
+        "errorQueue": "ERROR.QUEUE",
+        "messageId": "",
+        "replyToQueue": "",
+        "queueNameField": "",
+        "priority": 4,
+        "discardOnError": false,
+        "transactionType": "local",
+        "queueManager": "QMGR1",
+        "transportType": "MQCNO_CLIENT",
+        "expiration": 0,
+        "correlationId": "",
+        "retryInterval": 10000,
+        "targetQueue": "1",
+        "connectionName": "localhost(1414)",
+        "persistent": true
+      },
       "exposedConfig": {},
       "exposed": []
     }
   ],
   "connections": [
     {
-      "id": "d3dc88ad-fb8e-47d5-b248-de9f3cae4649",
+      "id": "0748436c-6614-41ed-95da-7ed0e19c88a9",
       "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
       "target": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
       "sourceTerminal": "OUT",
@@ -126,9 +146,19 @@
       "debugY": 0.0
     },
     {
-      "id": "3efc8944-7018-4c94-b9aa-4bf324651d89",
+      "id": "1e134175-9c21-4694-abe5-5330c59f0781",
       "source": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
       "target": "873db516-768e-4f78-920c-782fb9c3e5d9",
+      "sourceTerminal": "OUT",
+      "targetTerminal": "IN",
+      "hasDebugPoint": false,
+      "debugX": 0.0,
+      "debugY": 0.0
+    },
+    {
+      "id": "dd9cffab-df78-461f-a795-e0b0e6bdebd1",
+      "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
+      "target": "0e903f62-f6a0-47ca-a1cb-b9b97c9e1f41",
       "sourceTerminal": "OUT",
       "targetTerminal": "IN",
       "hasDebugPoint": false,
