@@ -1,20 +1,20 @@
 {
-  "pipelineId": "58bb1fea-51b3-4798-abac-f45c946625e0",
+  "pipelineId": "905a9496-90c8-4b06-b192-6273c7af4c3d",
   "name": "1",
-  "createdAt": 1796414585915,
-  "modifiedAt": 1796414585915,
+  "createdAt": 1796414652329,
+  "modifiedAt": 1796414652329,
   "isPattern": false,
   "blocks": [
     {
       "id": "f34014b5-5f8a-444b-ba19-bb911caa8020",
       "type": "MQ_INPUT",
-      "title": "📥 121",
+      "title": "📥 112",
       "x": 137.33333333333343,
       "y": 252.00000000000006,
       "config": {
         "browseMode": true,
         "messageFormat": "MQSTR",
-        "retryCount": 3213,
+        "retryCount": 321,
         "maxMessages": 234324,
         "channel": "SYSTEM.DEF.SVRCONN",
         "errorQueue": "ERROR.QUEUE",
@@ -24,7 +24,7 @@
         "failIfQuiescing": true,
         "ccsid": 1208,
         "transactionType": "local",
-        "queueName": "1",
+        "queueName": "112",
         "queueManager": "QMGR1",
         "rollbackOnError": true,
         "transportType": "MQCNO_CLIENT",
@@ -116,7 +116,7 @@
   ],
   "connections": [
     {
-      "id": "56190ce0-fda4-427f-9320-4e39eada688d",
+      "id": "90ffb6f4-8de3-4135-a399-f5805fe919db",
       "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
       "target": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
       "sourceTerminal": "OUT",

@@ -10,7 +10,12 @@
       "name": "1",
       "type": "additional",
       "file": "pipeline_2.json"
+    },
+    {
+      "name": "🔀 Merge: pipeline_2.json",
+      "type": "main",
+      "file": "pipeline.json"
     }
   ],
-  "activeTabIndex": 0
+  "activeTabIndex": 2
 }
