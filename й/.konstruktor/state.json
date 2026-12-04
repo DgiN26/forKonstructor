@@ -2,15 +2,15 @@
   "version": "1.0",
   "openTabs": [
     {
-      "name": "1",
-      "type": "additional",
-      "file": "pipeline_2.json"
+      "name": "Новый пайплайн",
+      "type": "main",
+      "file": "pipeline.json"
     },
     {
       "name": "1",
-      "type": "main",
-      "file": "pipeline.json"
+      "type": "additional",
+      "file": "pipeline_2.json"
     }
   ],
-  "activeTabIndex": 1
+  "activeTabIndex": 0
 }

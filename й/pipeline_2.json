@@ -1,8 +1,8 @@
 {
-  "pipelineId": "e7ebf018-3473-4aa0-96e0-37aef2e32e85",
+  "pipelineId": "58bb1fea-51b3-4798-abac-f45c946625e0",
   "name": "1",
-  "createdAt": 1796412981669,
-  "modifiedAt": 1796412981669,
+  "createdAt": 1796414585915,
+  "modifiedAt": 1796414585915,
   "isPattern": false,
   "blocks": [
     {
@@ -95,7 +95,7 @@
         "transportType": "MQCNO_CLIENT",
         "expiration": 0,
         "correlationId": "",
-        "retryInterval": 10000,
+        "retryInterval": 100000,
         "targetQueue": "1",
         "connectionName": "localhost(1414)",
         "persistent": true
@@ -116,7 +116,7 @@
   ],
   "connections": [
     {
-      "id": "d39103f8-a577-48e3-ac07-d16f690ac63a",
+      "id": "56190ce0-fda4-427f-9320-4e39eada688d",
       "source": "f34014b5-5f8a-444b-ba19-bb911caa8020",
       "target": "eebfe79e-b56f-4d20-848f-7b6d899f102c",
       "sourceTerminal": "OUT",
